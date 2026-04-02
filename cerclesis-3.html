@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CercleSIS"/>
+<title>CercleSIS</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  background:#1a3a5c url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=75') center/cover no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(135deg,rgba(26,58,92,.85),rgba(244,124,32,.4));
+  z-index:0;
+}
+header,main,footer{position:relative;z-index:1;}
+
+/* HEADER */
+header{background:rgba(26,58,92,.98);padding:0 16px;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+.hi{max-width:1000px;margin:0 auto;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Playfair Display',serif;font-size:1.8rem;text-decoration:none;}
+.logo b{color:#fff;font-weight:700;}
+.logo s{color:#f47c20;text-decoration:none;font-style:normal;}
+.hinfo{display:flex;align-items:center;gap:8px;}
+.chip{background:rgba(255,255,255,.12);border-radius:40px;padding:6px 14px;
+  color:#fff;font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:5px;}
+.chip2{color:rgba(255,255,255,.7);font-size:.85rem;font-weight:600;}
+
+/* MAIN */
+main{max-width:1000px;margin:0 auto;padding:22px 14px 50px;}
+
+/* WELCOME */
+.wcard{background:#fff;border-radius:20px;padding:24px 26px;margin-bottom:24px;
+  box-shadow:0 8px 32px rgba(0,0,0,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.wcard h1{font-family:'Playfair Display',serif;font-size:1.6rem;color:#1a3a5c;margin-bottom:4px;}
+.wcard h1 em{color:#f47c20;font-style:normal;}
+.wcard p{color:#4a5568;font-size:.95rem;font-weight:700;}
+.wico{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#1a3a5c,#2a5c8a);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+
+/* SECTION TITLE */
+.stitle{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;
+  margin-bottom:14px;text-shadow:0 2px 6px rgba(0,0,0,.4);}
+
+/* SERVICE BUTTONS */
+.sgrid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+.sbtn{
+  flex:1 1 150px;min-width:130px;max-width:calc(25% - 8px);
+  background:#fff;border:none;border-radius:14px;padding:20px 10px 16px;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,.14);
+  transition:transform .2s ease,box-shadow .2s ease;
+  position:relative;overflow:hidden;
+  -webkit-appearance:none;
+  /* iOS CRITICAL: cursor:pointer enables click events */
+  cursor:pointer;
+}
+.sbtn:active{transform:scale(.95);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.sbtn-ico{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,#1a3a5c,#2a5c8a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;transition:background .2s;
+}
+.sbtn:active .sbtn-ico{background:linear-gradient(135deg,#f47c20,#ffa04d);}
+.sbtn-name{font-size:.88rem;font-weight:900;color:#1a3a5c;text-align:center;text-transform:uppercase;letter-spacing:.3px;}
+
+/* RESERVATIONS */
+.rpanel{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.rheader{background:linear-gradient(135deg,#1a3a5c,#2a5c8a);padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;}
+.rheader h2{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;}
+.rbadge{background:#f47c20;color:#fff;font-size:.75rem;font-weight:900;
+  padding:3px 11px;border-radius:40px;}
+#rlist{list-style:none;padding:0;}
+.ritem{display:flex;align-items:center;gap:10px;padding:14px 18px;
+  border-bottom:1px solid #e2e8f0;animation:slin .3s ease;}
+.ritem:last-child{border-bottom:none;}
+@keyframes slin{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+.rico-wrap{width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,#f47c20,#ffa04d);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.rinfo{flex:1;}
+.rname{font-weight:800;color:#1a3a5c;font-size:.93rem;}
+.rdt{color:#4a5568;font-size:.8rem;font-weight:600;margin-top:2px;}
+.bdel{background:none;border:2px solid #e2e8f0;border-radius:8px;
+  width:38px;height:38px;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;-webkit-appearance:none;transition:all .2s;}
+.bdel:active{background:#fee2e2;border-color:#fc8181;}
+.empty{text-align:center;padding:36px 16px;color:#718096;font-size:.92rem;font-weight:700;}
+.empty div{font-size:2.5rem;margin-bottom:10px;}
+
+/* MODAL OVERLAY */
+.moverlay{
+  display:none;
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(26,58,92,.7);
+  z-index:999;
+  align-items:center;justify-content:center;
+  padding:16px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom));
+}
+.moverlay.show{display:flex;}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:420px;
+  box-shadow:0 16px 48px rgba(0,0,0,.3);overflow:hidden;
+  max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.mhead{background:linear-gradient(135deg,#1a3a5c,#2a5c8a);padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;}
+.mhead-l{display:flex;align-items:center;gap:11px;}
+.mhead-ico{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.mhead h2{font-family:'Playfair Display',serif;color:#fff;font-size:1.05rem;}
+.mhead p{color:rgba(255,255,255,.75);font-size:.82rem;}
+.mbclose{background:rgba(255,255,255,.15);border:none;border-radius:8px;
+  width:36px;height:36px;cursor:pointer;color:#fff;font-size:1.2rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-appearance:none;flex-shrink:0;}
+.mbclose:active{background:rgba(255,255,255,.3);}
+.mbody{padding:20px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-weight:800;color:#1a3a5c;margin-bottom:6px;font-size:.95rem;}
+.fg input{
+  width:100%;padding:13px 14px;
+  border:2px solid #e2e8f0;border-radius:10px;
+  /* font-size min 16px evita zoom iOS */
+  font-size:16px;font-family:'Nunito',sans-serif;color:#2d3748;
+  background:#f4f6f9;-webkit-appearance:none;appearance:none;
+  outline:none;
+}
+.fg input:focus{border-color:#1a3a5c;background:#fff;}
+.mfoot{padding:0 20px 20px;display:flex;gap:10px;}
+.bcancel{flex:1;padding:14px;border:2px solid #e2e8f0;background:#fff;
+  border-radius:10px;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:800;
+  color:#4a5568;cursor:pointer;-webkit-appearance:none;}
+.bcancel:active{background:#f4f6f9;}
+.bconfirm{flex:2;padding:14px;background:linear-gradient(135deg,#f47c20,#ffa04d);
+  border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:900;
+  color:#fff;cursor:pointer;-webkit-appearance:none;
+  box-shadow:0 4px 14px rgba(244,124,32,.4);letter-spacing:.3px;}
+.bconfirm:active{transform:scale(.97);}
+
+/* TOASTS */
+.tcont{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:12px;
+  z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{background:#fff;border-radius:12px;padding:11px 14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.2);
+  display:flex;align-items:center;gap:9px;
+  min-width:200px;max-width:290px;
+  border-left:5px solid #f47c20;pointer-events:all;
+  animation:tin .3s ease;}
+.toast.ok{border-left-color:#38a169;}
+.toast.sms{border-left-color:#1a3a5c;}
+@keyframes tin{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+@keyframes tout{to{opacity:0;transform:translateX(20px);}}
+.tico{font-size:1.2rem;flex-shrink:0;}
+.ttx{flex:1;}
+.tttl{font-weight:800;color:#2d3748;font-size:.86rem;}
+.tbdy{color:#4a5568;font-size:.75rem;margin-top:1px;font-weight:600;}
+
+footer{position:relative;z-index:1;text-align:center;padding:14px;
+  color:rgba(255,255,255,.65);font-size:.82rem;font-weight:700;}
+footer span{color:#f47c20;}
+
+/* RESPONSIVE */
+@media(max-width:900px){.sbtn{max-width:calc(33% - 7px);}}
+@media(max-width:560px){
+  .hi{height:54px;} .logo{font-size:1.5rem;} .chip2{display:none;}
+  .wcard{flex-direction:column;text-align:center;padding:18px 14px;}
+  .wcard h1{font-size:1.35rem;}
+  .sbtn{max-width:calc(50% - 5px);padding:16px 8px 13px;}
+  .sbtn-ico{width:46px;height:46px;font-size:1.35rem;}
+  .sbtn-name{font-size:.78rem;}
+  .ritem{padding:12px 14px;}
+}
+@media(max-width:320px){
+  .mfoot{flex-direction:column;}
+  .bconfirm,.bcancel{flex:unset;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <a href="#" class="logo"><b>Cercle</b><s>SIS</s></a>
+    <div class="hinfo">
+      <div class="chip2">Gestora: <strong>Clara</strong></div>
+      <div class="chip">👤 Jordi</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wcard">
+    <div>
+      <h1>Bon dia, <em>Jordi</em>! 👋</h1>
+      <p>Quins serveis necessites avui? La Clara és aquí.</p>
+    </div>
+    <div class="wico">❤️</div>
+  </div>
+
+  <p class="stitle">🟠 Els teus serveis</p>
+
+  <div class="sgrid">
+    <button class="sbtn" onclick="obrir('Neteja','🧹')">
+      <div class="sbtn-ico">🧹</div>
+      <span class="sbtn-name">Neteja</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Compra','🛒')">
+      <div class="sbtn-ico">🛒</div>
+      <span class="sbtn-name">Compra</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Perruqueria','✂️')">
+      <div class="sbtn-ico">✂️</div>
+      <span class="sbtn-name">Perruqueria</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Restauració','🍽️')">
+      <div class="sbtn-ico">🍽️</div>
+      <span class="sbtn-name">Restauració</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Reparació a la llar','🔧')">
+      <div class="sbtn-ico">🔧</div>
+      <span class="sbtn-name">Reparació a la llar</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Desplaçament','🚗')">
+      <div class="sbtn-ico">🚗</div>
+      <span class="sbtn-name">Desplaçament</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Podologia','🦶')">
+      <div class="sbtn-ico">🦶</div>
+      <span class="sbtn-name">Podologia</span>
+    </button>
+    <button class="sbtn" onclick="obrir('Rehabilitació','🏃')">
+      <div class="sbtn-ico">🏃</div>
+      <span class="sbtn-name">Rehabilitació</span>
+    </button>
+  </div>
+
+  <p class="stitle">📋 Les meves reserves</p>
+
+  <div class="rpanel">
+    <div class="rheader">
+      <h2>Reserves confirmades</h2>
+      <span class="rbadge" id="badge">0</span>
+    </div>
+    <ul id="rlist"></ul>
+  </div>
+</main>
+
+<footer><p><span>CercleSIS</span> · Serveis per a la tercera edat · Gestora: <span>Clara</span></p></footer>
+
+<!-- MODAL -->
+<div class="moverlay" id="moverlay" onclick="fora(event)">
+  <div class="modal">
+    <div class="mhead">
+      <div class="mhead-l">
+        <div class="mhead-ico" id="mico">📅</div>
+        <div>
+          <h2>Reservar servei</h2>
+          <p id="msvc">–</p>
+        </div>
+      </div>
+      <button class="mbclose" onclick="tancar()">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="fg">
+        <label for="idate">📅 Dia de la reserva</label>
+        <input type="date" id="idate"/>
+      </div>
+      <div class="fg">
+        <label for="itime">🕐 Hora de la reserva</label>
+        <input type="time" id="itime"/>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="bcancel" onclick="tancar()">Cancel·lar</button>
+      <button class="bconfirm" onclick="confirmar()">✔ Confirmar reserva</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="tcont" id="tcont"></div>
+
+<script>
+var KEY='cerclesis';
+var reserves=carrega();
+var curSvc='', curIco='';
+
+// Data mínima
+var ma=new Date();
+document.getElementById('idate').min=
+  ma.getFullYear()+'-'+pad(ma.getMonth()+1)+'-'+pad(ma.getDate());
+
+function obrir(svc,ico){
+  curSvc=svc; curIco=ico;
+  document.getElementById('msvc').textContent=svc;
+  document.getElementById('mico').textContent=ico;
+  document.getElementById('idate').value='';
+  document.getElementById('itime').value='';
+  document.getElementById('moverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function tancar(){
+  document.getElementById('moverlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+function fora(e){
+  if(e.target===document.getElementById('moverlay')) tancar();
+}
+
+function confirmar(){
+  var d=document.getElementById('idate').value;
+  var t=document.getElementById('itime').value;
+  if(!d||!t){toast('⚠️','Falten dades','Tria un dia i una hora.','');return;}
+  var r={id:Date.now(),s:curSvc,i:curIco,d:d,t:t};
+  reserves.push(r); guarda(); render(); tancar();
+  toast('✅','Reserva confirmada!',r.s+' – '+fd(r.d)+' a les '+r.t+'h','ok');
+  setTimeout(function(){
+    toast('📱','SMS al 677455234',r.s+' '+fd(r.d)+' '+r.t+'h','sms');
+    console.log('[CercleSIS SMS] Hola Jordi! '+r.s+' el '+fd(r.d)+' a les '+r.t+'h');
+  },800);
+}
+
+function render(){
+  var badge=document.getElementById('badge');
+  var rlist=document.getElementById('rlist');
+  badge.textContent=reserves.length;
+  rlist.innerHTML='';
+  if(!reserves.length){
+    rlist.innerHTML='<li class="empty"><div>📋</div><p>Encara no tens cap reserva.<br>Prem un servei per reservar!</p></li>';
+    return;
+  }
+  for(var i=0;i<reserves.length;i++){
+    var r=reserves[i];
+    var li=document.createElement('li');
+    li.className='ritem';
+    li.innerHTML=
+      '<div class="rico-wrap">'+r.i+'</div>'+
+      '<div class="rinfo">'+
+        '<div class="rname">'+r.s+'</div>'+
+        '<div class="rdt">📅 '+fd(r.d)+'  🕐 '+r.t+'h</div>'+
+      '</div>'+
+      '<button class="bdel" onclick="eliminar('+r.id+')" aria-label="Eliminar">🗑️</button>';
+    rlist.appendChild(li);
+  }
+}
+
+function eliminar(id){
+  var nom='';
+  reserves=reserves.filter(function(r){
+    if(r.id===id){nom=r.s;return false;}return true;
+  });
+  guarda(); render();
+  if(nom) toast('🗑️','Eliminat',nom+' eliminat correctament.','');
+}
+
+function guarda(){try{localStorage.setItem(KEY,JSON.stringify(reserves));}catch(e){}}
+function carrega(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):[];}catch(e){return[];}}
+
+function toast(ico,ttl,bdy,cls){
+  var el=document.createElement('div');
+  el.className='toast'+(cls?' '+cls:'');
+  el.innerHTML='<span class="tico">'+ico+'</span><div class="ttx"><div class="tttl">'+ttl+'</div><div class="tbdy">'+bdy+'</div></div>';
+  document.getElementById('tcont').appendChild(el);
+  setTimeout(function(){
+    el.style.animation='tout .3s ease forwards';
+    setTimeout(function(){el.parentNode&&el.parentNode.removeChild(el);},320);
+  },4200);
+}
+
+function fd(s){
+  if(!s)return'–';
+  var p=s.split('-');
+  var M=['gen','feb','mar','abr','mai','jun','jul','ago','set','oct','nov','des'];
+  return parseInt(p[2])+' '+M[parseInt(p[1])-1]+' '+p[0];
+}
+function pad(n){return n<10?'0'+n:''+n;}
+
+render();
+</script>
+</body>
+</html>
